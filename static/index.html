@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tubely</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ff5f6d'/><stop offset='1' stop-color='%237b5cff'/></linearGradient></defs><rect width='32' height='32' rx='9' fill='url(%23g)'/><path d='M16 8v11m0 0l-5-5m5 5l5-5M10 24h12' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -58,8 +60,7 @@ header { display: flex; align-items: center; justify-content: space-between; pad
 .left { min-height: 0; display: flex; flex-direction: column; }
 .panel { min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
 .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
-.logo { width: 34px; height: 34px; border-radius: 10px; background: var(--grad); display: grid; place-items: center; box-shadow: 0 6px 20px -6px var(--accent-2); }
-.logo svg { width: 18px; height: 18px; }
+.logo { width: 36px; height: 36px; display: block; filter: drop-shadow(0 6px 14px rgba(255,61,129,.35)); }
 .ghost-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); color: var(--text);
   padding: 9px 14px; border-radius: 12px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: .2s; }
 .ghost-btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
@@ -267,7 +268,7 @@ footer { flex: none; text-align: center; color: var(--faint); font-size: 11.5px;
 <div class="wrap">
   <header>
     <div class="brand">
-      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M6 20h12"/></svg></div>
+      <img class="logo" src="/static/icon.svg" alt="">
       Tubely
     </div>
     <button class="ghost-btn" id="openFolder">

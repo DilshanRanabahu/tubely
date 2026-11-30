@@ -1,56 +1,160 @@
+<div align="center">
+
+<img src="assets/icon.svg" width="112" alt="Tubely icon">
+
 # Tubely
 
-A small local video downloader with a clean one-page UI. It runs on your own computer: paste a link, pick a quality (or audio only), and the file is saved to `Downloads/Tubely`.
+**Save any video, any quality.**<br>
+A fast, good-looking video downloader that runs on your own computer.
 
-## Supported
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![yt-dlp](https://img.shields.io/badge/powered%20by-yt--dlp-ff3d81)](https://github.com/yt-dlp/yt-dlp)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-7b5cff)](#-getting-started)
+[![No build step](https://img.shields.io/badge/frontend-no%20build%20step-22c55e)](static/index.html)
 
-| Site | What works |
+[Features](#-features) · [Screenshots](#-screenshots) · [Getting started](#-getting-started) · [How it works](#-how-it-works) · [FAQ](#-faq)
+
+<br>
+
+<img src="assets/screenshots/video.png" alt="Tubely: a YouTube video with quality options and live downloads" width="100%">
+
+</div>
+
+<br>
+
+## ✨ Features
+
+|  |  |
 |---|---|
-| YouTube | Videos (144p–4K), whole playlists, MP3/M4A audio |
-| Facebook | Public videos and reels |
-| Instagram | Public reels and video posts |
+| 🎬 **Any quality** | Pick from 144p up to 4K, with estimated file sizes. Video and sound are merged into one MP4. |
+| 🎵 **Audio only** | Grab just the sound as **MP3** (192 kbps) or **M4A** (original quality). |
+| 📚 **Whole playlists** | Paste a YouTube playlist, tick the videos you want, and get them numbered in their own folder. |
+| 🌐 **Three platforms** | **YouTube** videos and playlists, **Facebook** videos and reels, **Instagram** reels. |
+| ⚡ **Paste and go** | Press <kbd>Ctrl</kbd> + <kbd>V</kbd> anywhere on the page and the video loads by itself. |
+| 📊 **Live progress** | Speed, time left and a progress bar for every download. Cancel, retry, play or show in folder. |
+| 🧹 **Tidy by default** | Two downloads at a time, clean filenames, and cancelled downloads remove their partial files. |
+| 🔒 **Private** | Everything runs on `localhost`. No accounts, no ads, no tracking. |
 
-Private, login-only and age-restricted videos aren't supported. TikTok blocks automated downloads, so TikTok links show a message pointing to TikTok's own "Save video" option.
+## 📸 Screenshots
 
-## Features
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/playlist.png" alt="Downloading a YouTube playlist"></td>
+    <td width="50%"><img src="assets/screenshots/audio.png" alt="Audio-only download as MP3 or M4A"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Playlists</b>: pick videos, download them in order</td>
+    <td align="center"><b>Audio only</b>: MP3 or M4A</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="assets/screenshots/home.png" alt="Tubely start screen"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><b>One screen, no scrolling</b>: paste a link to get started</td>
+  </tr>
+</table>
 
-- Paste a link anywhere on the page (Ctrl+V) and it loads automatically
-- Quality options with estimated file sizes; video and audio merged into one MP4
-- Audio only as MP3 (192 kbps) or M4A
-- Playlists: tick the videos you want; files are numbered and saved in a folder named after the playlist
-- Live progress with speed and time left; cancel, retry, play, show in folder
-- At most 2 downloads at a time; cancelled downloads clean up their partial files
+<sub>Screenshots use sample data.</sub>
 
-## Requirements
+## 🚀 Getting started
 
-- [Python 3.10+](https://www.python.org/downloads/)
-- [FFmpeg](https://ffmpeg.org/download.html) on your PATH (used to merge video + audio and make MP3s)
-- [Node.js](https://nodejs.org/) (recommended: yt-dlp uses it for YouTube)
+### Requirements
 
-## Run
+| Tool | Why | Get it |
+|---|---|---|
+| **Python 3.10+** | Runs the app | [python.org](https://www.python.org/downloads/) |
+| **FFmpeg** | Merges video + audio and makes MP3s | [ffmpeg.org](https://ffmpeg.org/download.html) (or `winget install Gyan.FFmpeg`) |
+| **Node.js** *(recommended)* | Lets yt-dlp read YouTube reliably | [nodejs.org](https://nodejs.org/) |
 
-**Windows:** double-click `Start Tubely.bat`. It installs the Python packages on first run and opens the app in your browser.
-
-**Any OS:**
+### Install and run
 
 ```bash
+git clone https://github.com/DilshanRanabahu/tubely.git
+cd tubely
 pip install -r requirements.txt
 python app.py
 ```
 
-Then open http://localhost:5170. Set `TUBELY_PORT` to use a different port.
+Tubely opens in your browser at **http://localhost:5170**. Downloads are saved to `Downloads/Tubely`.
 
-If downloads start failing after a site changes something, update the downloader:
+> **Windows:** just double-click **`Start Tubely.bat`**. It installs the Python packages on first run and opens the app.
+
+### Options
+
+| Setting | Default | Example |
+|---|---|---|
+| `TUBELY_PORT` | `5170` | `TUBELY_PORT=8080 python app.py` |
+| `--no-browser` | opens browser | `python app.py --no-browser` |
+
+## 🧭 Supported links
+
+| Platform | Link types | Notes |
+|---|---|---|
+| ![YouTube](https://img.shields.io/badge/-YouTube-FF0033?logo=youtube&logoColor=white) | `watch?v=`, `youtu.be/`, `shorts/`, `playlist?list=` | Videos up to 4K, playlists, audio |
+| ![Facebook](https://img.shields.io/badge/-Facebook-1877F2?logo=facebook&logoColor=white) | `facebook.com/share/v/`, `/watch`, `/reel` | Public videos and reels |
+| ![Instagram](https://img.shields.io/badge/-Instagram-E4405F?logo=instagram&logoColor=white) | `instagram.com/share/`, `/reel/`, `/p/` | Public reels and video posts |
+
+Private, login-only and age-restricted videos aren't supported. TikTok blocks automated downloads, so Tubely points you to TikTok's own **Share → Save video** instead.
+
+## 🛠 How it works
+
+```
+┌──────────────────────────┐   JSON over HTTP   ┌──────────────────────────┐
+│  static/index.html       │ ─────────────────▶ │  app.py (Flask)          │
+│  HTML + CSS + vanilla JS │ ◀───────────────── │  yt-dlp + FFmpeg         │
+│  polls /api/jobs         │   progress, files  │  background threads      │
+└──────────────────────────┘                    └──────────────────────────┘
+```
+
+- **`app.py`**: a small Flask server. It asks [yt-dlp](https://github.com/yt-dlp/yt-dlp) for a video's details, groups its formats into clean quality options, and runs each download in a background thread (two at a time).
+- **`static/index.html`**: the whole interface in one file. No framework and no build step.
+
+| Endpoint | What it does |
+|---|---|
+| `POST /api/info` | Video or playlist details and quality options |
+| `POST /api/download` | Start one download |
+| `POST /api/download-many` | Queue several playlist videos |
+| `GET /api/jobs` | Progress of every download |
+| `POST /api/jobs/<id>/cancel` | Cancel one download |
+| `POST /api/jobs/cancel-all` · `POST /api/jobs/clear` | Cancel everything · clear finished |
+
+## ❓ FAQ
+
+<details>
+<summary><b>Downloads suddenly stopped working.</b></summary>
+
+Sites change often. Update the downloader and restart Tubely:
 
 ```bash
 pip install -U yt-dlp
 ```
+</details>
 
-## How it works
+<details>
+<summary><b>The page keeps loading and nothing shows.</b></summary>
 
-- `app.py`: Flask backend. Uses [yt-dlp](https://github.com/yt-dlp/yt-dlp) to read video info and run downloads in background threads.
-- `static/index.html`: the whole UI (HTML, CSS and vanilla JavaScript, no build step).
+Another copy of Tubely may be running. Close every Tubely window and start it again. Tubely refuses to start a second copy on the same port.
+</details>
 
-## Note
+<details>
+<summary><b>A Facebook or Instagram video won't play.</b></summary>
 
-Only download videos you have the right to save, such as your own or ones you'll watch offline yourself, and respect each site's terms of service.
+Those sites deliver AV1 or VP9 video. VLC, Chrome and Edge play both. For the Windows Media Player app, install the free *AV1 Video Extension* from the Microsoft Store.
+</details>
+
+<details>
+<summary><b>Where are my files?</b></summary>
+
+In `Downloads/Tubely`. Playlists get their own folder, with files numbered in playlist order. Click **Downloads folder** in the app to open it.
+</details>
+
+## ⚖️ Responsible use
+
+Only download videos you have the right to save, such as your own, ones with a permissive license, or ones you'll watch offline yourself. Respect creators and each site's terms of service.
+
+<div align="center">
+<br>
+<img src="assets/icon.svg" width="40" alt=""><br>
+<sub>Built with Flask and yt-dlp</sub>
+</div>
