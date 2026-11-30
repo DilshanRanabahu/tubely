@@ -12,8 +12,9 @@ A fast, good-looking video downloader that runs on your own computer.
 [![yt-dlp](https://img.shields.io/badge/powered%20by-yt--dlp-ff3d81)](https://github.com/yt-dlp/yt-dlp)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-7b5cff)](#-getting-started)
 [![No build step](https://img.shields.io/badge/frontend-no%20build%20step-22c55e)](static/index.html)
+[![License: MIT](https://img.shields.io/badge/license-MIT-f59e0b)](LICENSE)
 
-[Features](#-features) · [Screenshots](#-screenshots) · [Getting started](#-getting-started) · [How it works](#-how-it-works) · [FAQ](#-faq)
+[Features](#-features) · [Screenshots](#-screenshots) · [Getting started](#-getting-started) · [How it works](#-how-it-works) · [FAQ](#-faq) · [License](#-license)
 
 <br>
 
@@ -152,6 +153,10 @@ In `Downloads/Tubely`. Playlists get their own folder, with files numbered in pl
 ## ⚖️ Responsible use
 
 Only download videos you have the right to save, such as your own, ones with a permissive license, or ones you'll watch offline yourself. Respect creators and each site's terms of service.
+
+## 📄 License
+
+Tubely is released under the [MIT License](LICENSE). You're free to use, change and share it, as long as you keep the copyright notice.
 
 <div align="center">
 <br>
